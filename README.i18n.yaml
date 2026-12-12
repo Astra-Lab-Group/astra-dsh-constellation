@@ -5,30 +5,38 @@
 # re-recorded.
 
 pairs:
-  - en: Description
-    zh: 描述
-  - en: Quick Start
-    zh: 快速开始
+  - en: Summary
+    zh: 概述
+  - en: Table of Contents
+    zh: 目录
   - en: Usage
     zh: 用法
   - en: Development
     zh: 开发
-  - en: Contributing
-    zh: 参与贡献
-  - en: Licence
-    zh: 许可证
+  - en: Dev Note
+    zh: 开发备注
+  - en: Routing (tier)
+    zh: 路由（层级）
+  - en: Model Experience
+    zh: 模型体验
+  - en: Known Limitations and Deferred Work
+    zh: 已知限制与延后工作
 en:
-  Description: 6b2ffc0d89cd4121
-  Quick Start: a99dfdfa32021b68
-  Usage: e48c321ac20e3691
-  Development: b4a21f0c5926320d
-  Contributing: 2dc5e2a2a8873475
-  Licence: d56ffbb29b3f9430
+  Summary: 31cb6547abcb4f25
+  Table of Contents: a32c9d517ebc81cd
+  Usage: 6be88c36aa7e9333
+  Development: 8661ccfdde98bd25
+  Dev Note: 5947afee0c31789c
+  Routing (tier): 5d09a4cfa2397563
+  Model Experience: f0700f54bcc8b536
+  Known Limitations and Deferred Work: fa3b24f5a9e859f8
 
 zh:
-  描述: 3e6d1de5d8a073ce
-  快速开始: 906aa5d8443d7a9e
-  用法: d176a862b96f6734
-  开发: 60263509de266978
-  参与贡献: 9bb2aa3fb7e6b7c7
-  许可证: 6e1807d0e4a193d5
+  概述: 877a1aa21ed5e524
+  目录: f2f9ed80b7015873
+  用法: 7fbe3e2bf46f2f5d
+  开发: 89a10e555f6ca502
+  开发备注: a90f2fb208e563a7
+  路由（层级）: 01fac4f97c7e55d1
+  模型体验: 0c9d8563b679946d
+  已知限制与延后工作: 17a72c222c66746f

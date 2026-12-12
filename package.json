@@ -1,7 +1,6 @@
 {
-  "name": "@astra-lab-group/astra-dsh-util-sexp",
-  "description": "Reader for the data subset of S-expressions: lists, symbols, strings, numbers",
-  "version": "0.1.0-alpha.2",
+  "name": "@astra-lab-group/astra-dsh-constellation",
+  "version": "0.1.0-alpha.1",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
@@ -11,7 +10,11 @@
       "default": "./lib/index.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./plugin": {
+      "types": "./lib/types/plugin.d.ts",
+      "default": "./lib/plugin.js"
+    }
   },
   "files": [
     "lib/**/*.js",
@@ -19,28 +22,29 @@
     "src"
   ],
   "license": "AGPL-3.0-or-later",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Astra-Lab-Group/astra-dsh-util-sexp.git"
-  },
-  "bugs": {
-    "url": "https://github.com/Astra-Lab-Group/astra-dsh-util-sexp/issues"
-  },
-  "homepage": "https://github.com/Astra-Lab-Group/astra-dsh-util-sexp#readme",
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@astra-lab-group/astra-dsh-util-sexp": "0.1.0-alpha.2",
+    "fast-xml-parser": "^5.11.1"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "devDependencies": {
+    "@types/node": "^24.0.0",
     "typescript": "5.9.3",
     "vitest": "3.2.4"
   },
-  "engines": {
-    "node": ">=22"
-  }
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Astra-Lab-Group/astra-dsh-constellation.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Astra-Lab-Group/astra-dsh-constellation/issues"
+  },
+  "homepage": "https://github.com/Astra-Lab-Group/astra-dsh-constellation#readme"
 }

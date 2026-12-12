@@ -14,3 +14,11 @@
 # else is listed - the allowlist stays as small as the tree allows.
 allowBuilds:
   esbuild: true
+
+# Our own releases are younger than the age policy's window, and deliberately
+# so: this package consumes the one this organisation publishes. The policy
+# still applies to everything else.
+minimumReleaseAgeExclude:
+  - astra-dsh-session
+  - astra-dsh-util-sexp
+  - "@astra-lab-group/astra-dsh-protocol-host"
