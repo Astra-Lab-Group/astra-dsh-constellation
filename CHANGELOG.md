@@ -22,3 +22,9 @@ All notable changes to this package are recorded here. The format follows
   roster; it reads the registry `CONSTELLATION_REGISTRY` names and skips when
   that variable is unset. The duplicate live-format suite is gone — the format
   equivalence it asserted is covered by the offline suite.
+
+## [0.1.0-alpha.3] — 2026-12-15
+
+### Changed
+
+- Published by the release workflow over OIDC, with provenance attestations.
