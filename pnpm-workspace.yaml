@@ -22,3 +22,6 @@ minimumReleaseAgeExclude:
   - astra-dsh-session
   - astra-dsh-util-sexp
   - "@astra-lab-group/astra-dsh-protocol-host"
+  # Published by this pipeline minutes ago — the age policy guards third-party
+  # supply chain, not our own alphas.
+  - "@astra-lab-group/astra-dsh-util-sexp@0.1.0-alpha.3"
