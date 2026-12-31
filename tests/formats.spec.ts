@@ -122,4 +122,29 @@ describe('registry format equivalence', () => {
     assert.throws(() => { parseRegistry('(registry (meta))', '<empty>') }, /agents/)
     assert.throws(() => { parseRegistry('<registry version="1"/>', '<empty>') }, /agent/)
   })
+
+  it('requires exactly one top-level form, not a registry found among many', () => {
+    // A `#`-commented header used to read as a run of top-level symbols and the
+    // registry was then found by searching, so the file "parsed". One form is
+    // the contract; anything else is a document that is not a registry.
+    assert.throws(
+      () => { parseRegistry('(stray)\n(registry (meta))', '<extra>') },
+      /exactly one top-level form/,
+    )
+    assert.throws(
+      () => { parseRegistry('(registry (meta)) (registry (meta))', '<two>') },
+      /exactly one top-level form/,
+    )
+    assert.throws(
+      () => { parseRegistry('(not-a-registry (meta))', '<wrong>') },
+      /must contain a \(registry/,
+    )
+  })
+
+  it('rejects a Scheme comment written with # rather than ;', () => {
+    assert.throws(
+      () => { parseRegistry('# header\n(registry (meta))', '<hash>') },
+      /not readable S-expressions/,
+    )
+  })
 })

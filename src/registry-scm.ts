@@ -100,8 +100,17 @@ export function parseRegistrySexp(body: string, source: string): {
   } catch (error) {
     throw new RegistryScmError(`constellation: ${source} is not readable S-expressions: ${(error as Error).message}`)
   }
-  const root = forms.find(form => head(form) === 'registry')
-  if (root === undefined) {
+  // Exactly one top-level form. Searching for the root among many is what let a
+  // document with a `#`-commented header — 245 top-level symbols, not one form —
+  // parse anyway; a registry is one `(registry …)` and anything else in the file
+  // is a mistake worth naming rather than skipping.
+  if (forms.length !== 1) {
+    throw new RegistryScmError(
+      `constellation: ${source} must contain exactly one top-level form, found ${String(forms.length)}`,
+    )
+  }
+  const root = forms[0] as Raw
+  if (head(root) !== 'registry') {
     throw new RegistryScmError(`constellation: ${source} must contain a (registry …) form`)
   }
   const meta = field(root, 'meta')

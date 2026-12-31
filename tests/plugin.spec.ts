@@ -91,9 +91,14 @@ describe('path mode', () => {
     expect(() => apply(harness, { path: file })).toThrow(/duplicate agent name: angelia/)
   })
 
-  it('rejects a mount with neither path nor url', () => {
+  it('mounts an empty roster when neither path nor url is configured', () => {
+    // Fail-open: a bundle can carry this row without a registry source, and
+    // the operator points it at a roster later. An empty roster renders no
+    // prompt section, so a misconfigured mount is quiet, not loud.
     const harness = ctx()
-    expect(() => apply(harness, {})).toThrow(/either path or url/)
+    const contract = apply(harness, {})
+    expect(contract.list()).toEqual([])
+    expect(harness.provided.get('constellation')).toBe(contract)
   })
 })
 
