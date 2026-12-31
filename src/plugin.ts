@@ -98,7 +98,7 @@ export function createReloader(
 
 export function apply(
   ctx: HarnessContext,
-  options: ConstellationPluginOptions,
+  options: ConstellationPluginOptions = {},
 ): ConstellationContract {
   const service = new ConstellationService([], undefined)
   let pending: Promise<void> | undefined
@@ -165,7 +165,11 @@ export function apply(
       ctx.effect?.(() => { clearInterval(timer) }, 'constellation.refresh-timer')
     }
   } else {
-    throw new Error('constellation: either path or url is required')
+    // No registry source configured: publish an empty roster rather than
+    // failing the mount. The design is fail-open — an empty roster renders no
+    // prompt section — so a bundle can carry this row without a registry path
+    // and the operator adds one when they have a roster to point at.
+    log('[constellation] no path or url configured; serving an empty roster')
   }
 
   const contract: ConstellationContract = {
